@@ -4,7 +4,7 @@ Moja ścieżka nauki od klasycznej ekonometrii do podstaw uczenia maszynowego. K
 
 Równolegle buduję narzędzia do **oceny jakości i wartości danych**: moduły A–E.
 
-**Stan:** fazy 1–4 zamknięte, moduły A i B gotowe, w trakcie projekt „Ruch rowerowy w Krakowie a pogoda”.
+**Stan (28.11.2026, 41 dni nauki):** fazy 1–4 zamknięte, moduły A i B gotowe, projekt „Ruch rowerowy w Krakowie a pogoda” zakończony, w trakcie moduł D (wykrywanie danych osobowych).
 
 ## Najważniejsze projekty
 
@@ -37,17 +37,25 @@ Własna tabelka regresji (`regresja.py`: współczynniki, błędy standardowe, t
 
 W modelu w poziomach reszty są silnie autokorelowane (DW = 0,24), więc błędy standardowe są zaniżone, a istotność pozorna. Model w różnicach usuwa problem i pokazuje, że konsumpcja reaguje na kwartalny wzrost dochodu tylko w około 1/3, czyli ludzie wygładzają wydatki.
 
-### Ruch rowerowy w Krakowie a pogoda (w trakcie)
-Folder `rowery_krakow/`. Dane: dzienne pomiary z 20 automatycznych liczników rowerowych ZTP Kraków (listopad 2016 – październik 2026) połączone z dzienną pogodą.
+### Ruch rowerowy w Krakowie a pogoda
+Folder [`rowery-kraków/`](rowery-kraków/), szczegóły w osobnym README. Prawie 10 lat dziennych pomiarów z liczników rowerowych [ZTP Kraków](https://ztp.krakow.pl/rower/pomiary-ruchu-rowerowego/dane-tabelaryczne) połączonych z pogodą z ZTP i Open-Meteo.
 
-- [x] pobieranie historycznej pogody dla Krakowa z API OpenMeteo (`pobierz_pogode.py`)
-- [x] źródło danych o ruchu rowerowym: [ZTP Kraków – pomiary ruchu rowerowego](https://ztp.krakow.pl/rower/pomiary-ruchu-rowerowego/dane-tabelaryczne)
-- [ ] wczytanie i audyt jakości danych z liczników
-- [ ] połączenie z pogodą (uzupełnienie brakującej pogody za 2026 z OpenMeteo)
-- [ ] wykresy eksploracyjne
-- [ ] regresja: ruch ~ temperatura + opady + dzień tygodnia
-- [ ] diagnostyka: autokorelacja, heteroskedastyczność, odporne SE
-- [ ] porównanie trasy rekreacyjnej (Bulwary) z dojazdową (Mogilska)
+**Wynik:** Bulwary to trasa „pogodowa”, Mogilska to trasa „kalendarzowa”.
+
+| Czynnik (model log, SE Newey–West) | Bulwary (rekreacja) | Mogilska (dojazdy) |
+|---|---|---|
+| temperatura, +1°C | **+12,4%** | +8,2% |
+| opady, +1 mm | **−4,8%** | −3,2% |
+| sobota / niedziela (vs poniedziałek) | −13,8% / −1,7% | **−46,9% / −47,6%** |
+
+Po drodze: audyt danych (jedna spacja zamieniła kolumnę z 3000 pomiarów w tekst), porównanie dwóch źródeł pogody (temperatura r = 0,995, opady r = 0,63), model liniowy, diagnostyka (DW = 1,36, test White'a p ≈ 10⁻⁷⁴, prognozy ujemne zimą) i przejście na model logarytmiczny.
+
+### Moduł D: wykrywacz danych osobowych (w trakcie)
+Folder `Wykrywacz/`. Narzędzie do sprawdzania, czy zbiór danych nie zawiera danych osobowych.
+- [x] **PESEL** (`pesel.py`): regex znajduje kandydatów (11 cyfr), a suma kontrolna (wagi 1-3-7-9) odsiewa fałszywe alarmy, np. numery faktur
+- [ ] NIP (wagi i reszta z dzielenia przez 11, różne zapisy)
+- [ ] telefony i e-maile
+- [ ] skanowanie całego pliku CSV: w których kolumnach są dane osobowe
 
 ## Faza 1: Metoda najmniejszych kwadratów
 - Wyprowadzenie MNK z minimalizacji sumy kwadratów reszt, własności $\sum e_i = 0$ i $\sum x_i e_i = 0$.
@@ -100,12 +108,21 @@ Wniosek z fazy: autokorelacja, heteroskedastyczność i współliniowość psuj�
 - [x] **Faza 4:** diagnostyka: autokorelacja, heteroskedastyczność, współliniowość, zmienne pominięte
   - [x] **Moduł B: audytor jakości danych** (pandas + Streamlit, wdrożony online, wersja SQL w DuckDB)
   - [ ] **Moduł C: wycena danych regresją.** Regresja hedoniczna ceny zbioru od jego cech
-- [ ] **Projekt: ruch rowerowy w Krakowie a pogoda** (w trakcie)
+- [x] **Projekt: ruch rowerowy w Krakowie a pogoda**
+- [ ] **Moduł D: wykrywanie danych osobowych** (w trakcie: PESEL gotowy; dalej NIP, telefony, e-maile, skan CSV)
 - [ ] **Faza 5:** szeregi czasowe: stacjonarność, ADF, ARIMA, bootstrap reszt, prognozy Monte Carlo
-- [ ] **Moduł D: wykrywanie danych osobowych.** PESEL, NIP, e-mail, telefon; potem nazwy własne w tekście
 - [ ] **Faza 6:** wstęp do ML: funkcja straty, gradient descent, Ridge i Lasso, walidacja krzyżowa
   - [ ] **Moduł E: wartość danych dla modelu.** Krzywe uczenia, model z danym zbiorem i bez niego
 - [ ] **Tor równoległy:** SQL (DuckDB), R jako kontrola wyników
+
+## Projekty 
+
+- [ ] „Dlaczego R² = 0,998 kłamało”: regresja od zera i diagnostyka (materiał gotowy)
+- [ ] „Dlaczego zero błędów w próbie nic nie znaczy”: audyt próbkowy (materiał gotowy)
+- [x] Audytor jakości danych jako aplikacja Streamlit (online)
+- [x] Ruch rowerowy w Krakowie a pogoda
+- [ ] Prognoza Monte Carlo z wykresem wachlarzowym (faza 5)
+- [ ] Wykrywacz danych osobowych dla polskich tekstów (moduł D, w trakcie)
 
 ## Wymagania
 
