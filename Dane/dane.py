@@ -8,4 +8,4 @@ def read_csv(file_path):
             data.append(row)
     return data
 
-read_csv('Dane osobowe/dane.csv')
+read_csv('dane.csv')
