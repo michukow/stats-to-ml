@@ -38,5 +38,7 @@ tekst=("Kontakt: jan.kowalski@firma.pl, tel. 600 123 456 lub +48 512-345-678. "
          "Biuro: biuro@przyklad.com.pl, 123456789. NIP 3141592659, PESEL 44051401458. "
          "Kwota: 1 250 000 zł. Napisz na: nie-mail@ albo test@localhost.")
 
-print("PESEL: ",znajdz_pesele(tekst))
-print("NIP: ",znajdz_nipy(tekst))
+print("PESEL-e: ",znajdz_pesele(tekst))
+print("NIP-y: ",znajdz_nipy(tekst))
+print("Telefony: ", re.findall(TELEFON, tekst))
+print("E-maile: ", re.findall(EMAIL, tekst))
