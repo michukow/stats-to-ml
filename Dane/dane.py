@@ -49,17 +49,17 @@ def data_search(file_path):
     with open(file_path,mode="r",encoding="utf-8",newline="") as f:
         reader=csv.DictReader(f)
         for row in reader:
-            row=row["nip_klienta"]
+            row=row["nip_klienta"].strip()
             znajdz_nipy(row)
         for row in reader:
-            row=row["uwagi"]
+            row=row["uwagi"].strip()
             uwagi=(row.get("uwagi") or "").strip()
             znajdz_pesele(row)
         for row in reader:
-            row=row["email"]
+            row=row["kontakt"].strip()
             emaile_kontakt.extend(re.findall(EMAIL,row))
         for row in reader:
-            row=row["uwagi"]
+            row=row["uwagi"].strip()
             uwagi=(row.get("uwagi") or "").strip()
             emaile_uwagi.extend(re.findall(EMAIL,row))
         return len(nipy),len(pesele),len(emaile_kontakt),len(emaile_uwagi)
