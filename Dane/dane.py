@@ -1,6 +1,5 @@
 import csv
 import re
-from typing import Any
 import numpy as np
 
 nipy=[]
@@ -49,22 +48,14 @@ def data_search(file_path):
     with open(file_path,mode="r",encoding="utf-8",newline="") as f:
         reader=csv.DictReader(f)
         for row in reader:
-            row=row["nip_klienta"].strip()
-            znajdz_nipy(row)
-        for row in reader:
-            row=row["uwagi"].strip()
-            uwagi=(row.get("uwagi") or "").strip()
-            znajdz_pesele(row)
-        for row in reader:
-            row=row["kontakt"].strip()
-            emaile_kontakt.extend(re.findall(EMAIL,row))
-        for row in reader:
-            row=row["uwagi"].strip()
-            uwagi=(row.get("uwagi") or "").strip()
-            emaile_uwagi.extend(re.findall(EMAIL,row))
+            znajdz_nipy(row["nip_klienta"])
+            znajdz_pesele(row["uwagi"])
+            emaile_kontakt.extend(re.findall(EMAIL,row["kontakt"]))
+            emaile_uwagi.extend(re.findall(EMAIL,row["uwagi"]))
         return len(nipy),len(pesele),len(emaile_kontakt),len(emaile_uwagi)
 
-print(f"NIP: {data_search('dane.csv')[0]}")
-print(f"PESEL: {data_search('dane.csv')[1]}")
-print(f"EMAIL (e-maile): {data_search('dane.csv')[2]}")
-print(f"EMAIL (uwagi): {data_search('dane.csv')[3]}")
+nip,pesel,email_kontakt,email_uwagi=data_search("dane.csv")
+print(f"NIP: {nip}")
+print(f"PESEL: {pesel}")
+print(f"EMAIL (e-maile): {email_kontakt}")
+print(f"EMAIL (uwagi): {email_uwagi}")
