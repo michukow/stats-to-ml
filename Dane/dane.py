@@ -29,7 +29,7 @@ def znajdz_pesele(tekst):
     kandydaci=re.findall(r"\b\d{11}\b",tekst)
     for k in kandydaci:
         if pesel_poprawny(k)==True:
-            pesele.append(k)
+            pesele.extend(k)
 
 def nip_poprawny(cyfry):
     cyfry=re.sub(r"\D","",cyfry)
@@ -44,7 +44,7 @@ def znajdz_nipy(tekst):
     for kandydat in re.findall(WZORZEC,tekst):
         cyfry=re.sub(r"\D","",kandydat)
         if nip_poprawny(cyfry)==True:
-            nipy.append(cyfry)
+            nipy.extend(cyfry)
 
 def data_search(file_path):
     with open(file_path,mode="r",encoding="utf-8",newline="") as f:
