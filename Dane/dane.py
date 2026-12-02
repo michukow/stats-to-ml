@@ -43,7 +43,7 @@ def nip_poprawny(cyfry):
 def znajdz_nipy(tekst):
     for kandydat in re.findall(WZORZEC,tekst):
         cyfry=re.sub(r"\D","",kandydat)
-        if nip_poprawny(cyfry)==True:
+        if nip_poprawny(cyfry):
             nipy.append(cyfry)
 
 def data_search(file_path):
