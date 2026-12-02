@@ -6,6 +6,8 @@ nipy=[]
 pesele=[]
 emaile_kontakt=[]
 emaile_uwagi=[]
+telefon_kontakt=[]
+telefon_uwagi=[]
 
 #WAGI
 wagi_nipy=[6,5,7,2,3,4,5,6,7]
@@ -52,10 +54,14 @@ def data_search(file_path):
             znajdz_pesele(row["uwagi"])
             emaile_kontakt.extend(re.findall(EMAIL,row["kontakt"]))
             emaile_uwagi.extend(re.findall(EMAIL,row["uwagi"]))
-        return len(nipy),len(pesele),len(emaile_kontakt),len(emaile_uwagi)
+            telefon_kontakt.extend(re.findall(TELEFON,row["kontakt"]))
+            telefon_uwagi.extend(re.findall(TELEFON,row["uwagi"]))
+        return len(nipy),len(pesele),len(emaile_kontakt),len(emaile_uwagi),len(telefon_kontakt),len(telefon_uwagi)
 
-nip,pesel,email_kontakt,email_uwagi=data_search("dane.csv")
+nip,pesel,email_kontakt,email_uwagi,telefon_kontak,telefon_uwag=data_search("dane.csv")
 print(f"NIP: {nip}")
 print(f"PESEL: {pesel}")
 print(f"EMAIL (e-maile): {email_kontakt}")
 print(f"EMAIL (uwagi): {email_uwagi}")
+print(f"TELEFON (kontakt): {telefon_kontak}")
+print(f"TELEFON (uwagi): {telefon_uwag}")
