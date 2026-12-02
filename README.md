@@ -4,7 +4,7 @@ Moja ścieżka nauki od klasycznej ekonometrii do podstaw uczenia maszynowego. K
 
 Równolegle buduję narzędzia do **oceny jakości i wartości danych**: moduły A–E.
 
-**Stan (28.11.2026, 41 dni nauki):** fazy 1–4 zamknięte, moduły A i B gotowe, projekt „Ruch rowerowy w Krakowie a pogoda” zakończony, w trakcie moduł D (wykrywanie danych osobowych).
+**Stan (2.12.2026, 45 dni nauki):** fazy 1–4 zamknięte, moduły A, B i D gotowe, projekt „Ruch rowerowy w Krakowie a pogoda” zakończony. Następne: faza 5 (szeregi czasowe).
 
 ## Najważniejsze projekty
 
@@ -50,12 +50,28 @@ Folder [`rowery-kraków/`](rowery-kraków/), szczegóły w osobnym README. Prawi
 
 Po drodze: audyt danych (jedna spacja zamieniła kolumnę z 3000 pomiarów w tekst), porównanie dwóch źródeł pogody (temperatura r = 0,995, opady r = 0,63), model liniowy, diagnostyka (DW = 1,36, test White'a p ≈ 10⁻⁷⁴, prognozy ujemne zimą) i przejście na model logarytmiczny.
 
-### Moduł D: wykrywacz danych osobowych (w trakcie)
-Folder `Wykrywacz/`. Narzędzie do sprawdzania, czy zbiór danych nie zawiera danych osobowych.
-- [x] **PESEL** (`pesel.py`): regex znajduje kandydatów (11 cyfr), a suma kontrolna (wagi 1-3-7-9) odsiewa fałszywe alarmy, np. numery faktur
-- [ ] NIP (wagi i reszta z dzielenia przez 11, różne zapisy)
-- [ ] telefony i e-maile
-- [ ] skanowanie całego pliku CSV: w których kolumnach są dane osobowe
+### Moduł D: wykrywacz danych osobowych
+Folder `Wykrywacz/`. Skaner, który sprawdza, czy zbiór danych zawiera dane osobowe. Zasada: **regex szuka szeroko, reguła sprawdza dokładnie**.
+
+| Typ danych | Jak wykrywany | Plik |
+|---|---|---|
+| PESEL | 11 cyfr + suma kontrolna (wagi 1-3-7-9-…, mod 10) | `pesel.py` |
+| NIP | 3 formaty zapisu (`1234567890`, `123-456-78-90`, `123-45-67-890`) + suma kontrolna (wagi 6-5-7-2-3-4-5-6-7, mod 11) | `nip.py` |
+| telefon | 9 cyfr w różnych zapisach, opcjonalnie `+48`; lookaround `(?<!\d)…(?!\d)` nie pozwala wyciąć numeru ze środka PESEL-u czy NIP-u | `kontakty.py` |
+| e-mail | `nazwa@domena.końcówka` | `kontakty.py` |
+
+**Skaner CSV** (`skaner.py`) przechodzi plik wiersz po wierszu i liczy dane osobowe w każdej kolumnie. Test na 500 fikcyjnych zamówieniach firmy rolniczej (wszystkie numery zmyślone):
+
+| Kolumna | Znalezione | Prawda |
+|---|---|---|
+| `nip_klienta` – NIP | 354 | 354 |
+| `kontakt` – telefony / e-maile | 228 / 211 | 228 / 211 |
+| `uwagi` – telefony / e-maile | 67 / 64 | 67 / 64 |
+| `uwagi` – PESEL | **71** | **65** |
+
+**Najciekawszy wynik: suma kontrolna nie daje pewności.** 6 nadmiarowych „PESEL-i” to numery zamówień, które przypadkiem spełniają sumę kontrolną. W czystej kolumnie `nr_zamowienia` test przechodzi **57 z 500** losowych numerów, czyli ok. 11%, bo cyfra kontrolna ma tylko 10 możliwych wartości. Wnioski dla raportu:
+- wyniki dzielę na **pewniejsze** (PESEL, NIP: suma kontrolna) i **możliwe** (telefony, e-maile: tylko wzorzec, do ręcznej weryfikacji),
+- **odsetek trafień w kolumnie mówi więcej niż pojedyncze trafienie**: ok. 10% to losowe numery, blisko 100% to prawdziwe PESEL-e.
 
 ## Faza 1: Metoda najmniejszych kwadratów
 - Wyprowadzenie MNK z minimalizacji sumy kwadratów reszt, własności $\sum e_i = 0$ i $\sum x_i e_i = 0$.
@@ -109,20 +125,21 @@ Wniosek z fazy: autokorelacja, heteroskedastyczność i współliniowość psuj�
   - [x] **Moduł B: audytor jakości danych** (pandas + Streamlit, wdrożony online, wersja SQL w DuckDB)
   - [ ] **Moduł C: wycena danych regresją.** Regresja hedoniczna ceny zbioru od jego cech
 - [x] **Projekt: ruch rowerowy w Krakowie a pogoda**
-- [ ] **Moduł D: wykrywanie danych osobowych** (w trakcie: PESEL gotowy; dalej NIP, telefony, e-maile, skan CSV)
+- [x] **Moduł D: wykrywanie danych osobowych** (PESEL, NIP, telefony, e-maile, skaner CSV)
+  - [ ] rozszerzenie: test „10% czy 100%” dla kolumn i zakładka w aplikacji audytora
 - [ ] **Faza 5:** szeregi czasowe: stacjonarność, ADF, ARIMA, bootstrap reszt, prognozy Monte Carlo
 - [ ] **Faza 6:** wstęp do ML: funkcja straty, gradient descent, Ridge i Lasso, walidacja krzyżowa
   - [ ] **Moduł E: wartość danych dla modelu.** Krzywe uczenia, model z danym zbiorem i bez niego
 - [ ] **Tor równoległy:** SQL (DuckDB), R jako kontrola wyników
 
-## Projekty 
+## Projekty do pokazania
 
 - [ ] „Dlaczego R² = 0,998 kłamało”: regresja od zera i diagnostyka (materiał gotowy)
 - [ ] „Dlaczego zero błędów w próbie nic nie znaczy”: audyt próbkowy (materiał gotowy)
 - [x] Audytor jakości danych jako aplikacja Streamlit (online)
 - [x] Ruch rowerowy w Krakowie a pogoda
 - [ ] Prognoza Monte Carlo z wykresem wachlarzowym (faza 5)
-- [ ] Wykrywacz danych osobowych dla polskich tekstów (moduł D, w trakcie)
+- [ ] Wykrywacz danych osobowych dla polskich tekstów (moduł D gotowy; materiał na post: „co dziesiąty numer udaje PESEL”)
 
 ## Wymagania
 
