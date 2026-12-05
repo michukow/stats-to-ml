@@ -3,6 +3,7 @@ import matplotlib.pyplot as plt
 import statsmodels.api as sm
 from statsmodels.tsa.stattools import adfuller
 
+rng=np.random.default_rng(42)
 d=sm.datasets.macrodata.load_pandas().data
 konsumpcja=np.log(d["realcons"].to_numpy())
 dochod=np.diff(np.log(d["realdpi"].to_numpy()))
