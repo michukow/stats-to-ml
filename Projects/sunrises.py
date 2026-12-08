@@ -12,5 +12,7 @@ params={
 }
 
 data=requests.get(url,params=params).json()["daily"]
+wschody=data["sunrise"]
+zachody=data["sunset"]
 df=pd.DataFrame(data)
 print(df.to_string(index=False))
