@@ -18,7 +18,6 @@ zachody=data["sunset"]
 roznica=[(pd.to_datetime(zachody[i])-pd.to_datetime(wschody[i])).total_seconds()/3600 for i in range(len(wschody))]
 df=pd.DataFrame(data)
 df["roznica"]=roznica
-print(df.to_string(index=False))
 
 plt.plot(roznica,label="Długość trwania dni w 2026 roku")
 plt.legend()
