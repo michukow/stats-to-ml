@@ -1,6 +1,7 @@
 import pandas as pd
 import requests
 import matplotlib.pyplot as plt
+import numpy as np
 
 url="https://archive-api.open-meteo.com/v1/archive"
 params={
@@ -17,8 +18,12 @@ wschody=data["sunrise"]
 zachody=data["sunset"]
 roznica=[(pd.to_datetime(zachody[i])-pd.to_datetime(wschody[i])).total_seconds()/3600 for i in range(len(wschody))]
 df=pd.DataFrame(data)
+df["time"]=pd.to_datetime(df["time"])
 df["roznica"]=roznica
 
-plt.plot(roznica,label="Długość trwania dni w 2026 roku")
+plt.plot(df["time"],df["roznica"],label="Długość trwania dni w 2026 roku")
+plt.xticks(rotation=45)
+plt.xlabel("Miesiące")
+plt.ylabel("Czas [h]")
 plt.legend()
 plt.show()
