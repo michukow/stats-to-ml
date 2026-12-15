@@ -16,6 +16,13 @@ b=np.linalg.inv(X.T@X)@X.T@y
 e=y-X@b
 c,phi=b
 
-print("stała c =", c)
-print("phi     =", phi)
-print("liczba reszt:", len(e))
+poprzedni=g[-1]                        
+sciezka=[]
+
+for h in range(H):
+    pomylka=rng.choice(e)
+    nowy=c+phi*poprzedni+pomylka
+    sciezka.append(nowy)
+    poprzedni=nowy
+
+print(np.round(sciezka,4))
