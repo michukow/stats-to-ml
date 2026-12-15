@@ -15,3 +15,7 @@ y=g[1:]
 b=np.linalg.inv(X.T@X)@X.T@y
 e=y-X@b
 c,phi=b
+
+print("stała c =", c)
+print("phi     =", phi)
+print("liczba reszt:", len(e))
