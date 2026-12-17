@@ -1,23 +1,29 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-n=100000
+n=10000
 rng=np.random.default_rng(42)
-x=[0]
-y=[0]
 
-for i in range(n):
-    krok=rng.normal(0,1)
-    krok1=rng.normal(0,1)
-    x.append(x[-1]+krok)
-    y.append(y[-1]+krok1)
+x=np.concatenate([[0],rng.normal(0,1,n).cumsum()])
+y=np.concatenate([[0],rng.normal(0,1,n).cumsum()])
 
-plt.plot(x[0],y[0],'ro',label="Punkt początkowy")
-plt.plot(x[n],y[n],'go',label="Punkt końcowy")
-plt.plot(x,y,label="Ruch Browna")
-plt.title("Symulacja ruchów Browna")
-plt.xlabel("Kroki")
-plt.ylabel("Pozycja")
-plt.legend()
-plt.grid(True)
+fig,ax=plt.subplots()
+ax.set_xlim(x.min()-5,x.max()+5)
+ax.set_ylim(y.min()-5,y.max()+5)
+ax.set_aspect("equal")
+ax.set_title("Symulacja ruchu Browna")
+ax.set_xlabel("x")
+ax.set_ylabel("y")
+ax.grid(True)
+ax.plot(x[0],y[0],"ro",label="Start")
+
+linia,=ax.plot([],[],lw=0.8,label="Ruch Browna")
+ax.legend()
+
+for i in range(0,n + 1):
+    linia.set_data(x[:i+1],y[:i+1])
+    plt.pause(0.01)
+
+ax.plot(x[-1],y[-1],"go",label="Koniec")
+ax.legend()
 plt.show()
