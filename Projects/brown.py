@@ -20,7 +20,7 @@ ax.plot(x[0],y[0],"ro",label="Start")
 linia,=ax.plot([],[],lw=0.8,label="Ruch Browna")
 ax.legend()
 
-for i in range(0,n+1):
+for i in range(0,n+1,10):
     linia.set_data(x[:i+1],y[:i+1])
     plt.pause(0.01)
 
