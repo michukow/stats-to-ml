@@ -1,9 +1,9 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-h=15
+h=150
 g=9.81
-v0=100
+v0=5
 
 t_lot=np.sqrt(2*h/g)
 t=np.linspace(0,t_lot,100)
