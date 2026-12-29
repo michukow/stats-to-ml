@@ -18,9 +18,9 @@ c,phi=b
 
 sciezki=np.zeros((N_SIM,H))
 poprzedni=np.full(N_SIM,g[-1])
-for phi in range(H):
+for h in range(H):
     nowy=c+phi*poprzedni+rng.choice(e,size=N_SIM)
-    sciezki[:,phi]=nowy
+    sciezki[:,h]=nowy
     poprzedni=nowy
 
 poziom=log_c[-1]+sciezki.cumsum(axis=1)
@@ -40,3 +40,8 @@ plt.xlabel("kwartał")
 plt.ylabel("logkonsumpcji")
 plt.legend()
 plt.show()
+
+print("log_c[-1]:", log_c[-1])
+print("c, phi:", c, phi)
+print("średni wzrost:", sciezki.mean())
+print("p50:", p50.round(3))
