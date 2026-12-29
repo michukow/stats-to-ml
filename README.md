@@ -4,7 +4,7 @@ Moja ścieżka nauki od klasycznej ekonometrii do podstaw uczenia maszynowego. K
 
 Równolegle buduję narzędzia do **oceny jakości i wartości danych**: moduły A–E.
 
-**Stan (2.12.2026, 45 dni nauki):** fazy 1–4 zamknięte, moduły A, B i D gotowe, projekt „Ruch rowerowy w Krakowie a pogoda” zakończony. Następne: faza 5 (szeregi czasowe).
+**Stan (29.12.2026, 72 dni nauki):** fazy 1–5 zamknięte, moduły A, B i D gotowe, projekt „Ruch rowerowy w Krakowie a pogoda” zakończony. Następne: faza 6 (wstęp do ML).
 
 ## Najważniejsze projekty
 
@@ -115,6 +115,27 @@ Każdy problem pokazany symulacją, w której znam prawdziwe parametry:
 
 Wniosek z fazy: autokorelacja, heteroskedastyczność i współliniowość psują **pewność** wyników (SE, t, p), ale nie same oszacowania. Zmienne pominięte psują **same oszacowania** i tego nie naprawią żadne odporne błędy standardowe.
 
+## Faza 5: Szeregi czasowe
+Wszystko na kwartalnych danych makro USA (`macrodata` ze statsmodels) albo na symulacjach, w których znam prawdę.
+
+| Temat | Pytanie | Wynik |
+|---|---|---|
+| Regresja pozorna | Jak często test t „widzi” związek między dwoma niezależnymi szeregami? | biały szum: **5,2%** (tyle, ile powinien), błądzenie losowe: **74,8%** (n = 100) |
+| Stacjonarność, test ADF | Które szeregi mają pierwiastek jednostkowy? | konsumpcja niestacjonarna, dochód i stopa stacjonarne (kod napisany samodzielnie) |
+| ARIMA(1,1,0) | Czy model przewidziałby kryzys 2007–09? | rzeczywiste wartości mieszczą się w przedziale 95% prognozy |
+| Stabilność, CUSUM | Czy współczynniki zmieniają się w czasie? | statystyka nie przekracza granic, lekki dryf od ok. 1969 r. |
+| Prognoza Monte Carlo (`fan.py`) | Jak niepewna jest prognoza konsumpcji na 3 lata? | mediana **ok. +10%**, pas P10–P90 ok. +6% do +15% |
+
+### Prognoza Monte Carlo: wykres wachlarzowy
+Model AR(1) dla kwartalnego wzrostu log-konsumpcji: $g_t = c + \varphi\, g_{t-1} + e_t$, oszacowany własnym MNK ($c = 0{,}0059$, $\varphi = 0{,}296$). Zamiast zakładać rozkład normalny, losuję błędy ze zwracaniem z prawdziwych reszt (bootstrap):
+- 10 000 ścieżek na 12 kwartałów, w pełni zwektoryzowane (`rng.choice`, `cumsum(axis=1)`),
+- sprawdzenie: średni wzrost z symulacji 0,00830, teoria $c/(1-\varphi) = 0{,}00832$,
+- pasy P10/P50/P90 z `np.percentile(axis=0)`, które rozszerzają się z każdym kwartałem, bo niepewność się kumuluje.
+
+**Wniosek:** przy $\varphi \approx 0{,}3$ model ma krótką pamięć. Po spadku z 2009 r. prognoza od razu wraca do normalnego tempa wzrostu, a prawdziwe ożywienie było wolniejsze. To ograniczenie prostego AR(1), nie błąd w kodzie.
+
+**Złapany błąd:** licznik pętli `for phi in range(H)` nadpisał współczynnik $\varphi$, który na koniec pętli miał wartość 11. Przy $\varphi > 1$ proces jest niestacjonarny i prognoza eksplodowała do ~700 000 (w logarytmach!).
+
 ## Plan
 
 - [x] **Faza 1:** MNK: wyprowadzenie, zapis macierzowy, R², implementacja
@@ -127,19 +148,11 @@ Wniosek z fazy: autokorelacja, heteroskedastyczność i współliniowość psuj�
 - [x] **Projekt: ruch rowerowy w Krakowie a pogoda**
 - [x] **Moduł D: wykrywanie danych osobowych** (PESEL, NIP, telefony, e-maile, skaner CSV)
   - [ ] rozszerzenie: test „10% czy 100%” dla kolumn i zakładka w aplikacji audytora
-- [ ] **Faza 5:** szeregi czasowe: stacjonarność, ADF, ARIMA, bootstrap reszt, prognozy Monte Carlo
+- [x] **Faza 5:** szeregi czasowe: regresja pozorna, stacjonarność, ADF, ARIMA, CUSUM, bootstrap reszt, prognozy Monte Carlo
 - [ ] **Faza 6:** wstęp do ML: funkcja straty, gradient descent, Ridge i Lasso, walidacja krzyżowa
   - [ ] **Moduł E: wartość danych dla modelu.** Krzywe uczenia, model z danym zbiorem i bez niego
 - [ ] **Tor równoległy:** SQL (DuckDB), R jako kontrola wyników
 
-## Projekty do pokazania
-
-- [ ] „Dlaczego R² = 0,998 kłamało”: regresja od zera i diagnostyka (materiał gotowy)
-- [ ] „Dlaczego zero błędów w próbie nic nie znaczy”: audyt próbkowy (materiał gotowy)
-- [x] Audytor jakości danych jako aplikacja Streamlit (online)
-- [x] Ruch rowerowy w Krakowie a pogoda
-- [ ] Prognoza Monte Carlo z wykresem wachlarzowym (faza 5)
-- [ ] Wykrywacz danych osobowych dla polskich tekstów (moduł D gotowy; materiał na post: „co dziesiąty numer udaje PESEL”)
 
 ## Wymagania
 
