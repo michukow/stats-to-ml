@@ -10,8 +10,8 @@ dt=0.01
 rho=28
 
 fig,ax=plt.subplots()
-ax.set_xlim(-30,30)
-ax.set_ylim(-30,30)
+ax.set_xlim(-100,100)
+ax.set_ylim(-100,100)
 ax.set_aspect("equal")
 ax.set_title("Układ Lorenza")
 
