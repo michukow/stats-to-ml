@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 n=100
 rng=np.random.default_rng(42)
 x=rng.uniform(0,10,n)
-y=3*x+5+rng.normal(0,4,n)
+y=3*x+rng.normal(0,4,n)
 
 def mse(b):
     n=len(x)
