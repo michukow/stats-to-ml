@@ -14,7 +14,8 @@ bs=np.linspace(0,6,200)
 straty=[mse(b) for b in bs]
 b_min=bs[np.argmin(straty)]
 
-print("b_min:", b_min)
+print("b_min:",b_min)
+print("X")
 
 plt.plot(bs,straty)
 plt.xlabel('b')
