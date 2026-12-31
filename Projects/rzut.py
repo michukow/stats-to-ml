@@ -14,7 +14,7 @@ fig,ax=plt.subplots()
 ax.set_xlim(0,x.max()+10)
 ax.set_ylim(0,h+10)
 ax.set_aspect("equal")
-ax.set_title("Rzut poziomu")
+ax.set_title("Rzut poziomy")
 ax.set_xlabel("x")
 ax.set_ylabel("y")
 
